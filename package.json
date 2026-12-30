@@ -1,0 +1,17 @@
+{
+  "name": "duplex-twin",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22.13.0"},
+  "scripts": {
+    "start": "node server.mjs --open",
+    "test": "node --test tests/core.test.mjs tests/tools.test.mjs tests/web.test.mjs tests/hosted.test.mjs tests/twin.test.mjs tests/public.test.mjs",
+    "check:public": "node scripts/check-public.mjs",
+    "test:twin": "node --test tests/twin.test.mjs",
+    "build": "bash scripts/build.sh",
+    "build:vercel": "node scripts/vercel.mjs",
+    "build:pages": "node scripts/pages.mjs",
+    "validate": "node scripts/validate-artifact.mjs",
+    "package:mac": "npm run build && node .agents/skills/duplex-operations/scripts/package-mac.mjs"
+  }
+}
