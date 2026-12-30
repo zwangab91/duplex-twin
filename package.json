@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server.mjs --open",
     "test": "node --test tests/core.test.mjs tests/tools.test.mjs tests/web.test.mjs tests/hosted.test.mjs tests/twin.test.mjs tests/public.test.mjs",
+    "check:cloud": "node scripts/check-cloud.mjs",
     "check:public": "node scripts/check-public.mjs",
     "test:twin": "node --test tests/twin.test.mjs",
     "build": "bash scripts/build.sh",

@@ -21,3 +21,9 @@ When permission ends, stop access first. Track raw and derived assets, copies an
 ## Before committing
 
 Stage named files, examine `git diff --cached --stat`, then run `npm run check:public`. This checks the index, including forced additions. It can catch common sensitive paths and credential formats. It cannot recognize every personal detail or embedded asset. Review the actual diff as well. The two checked-in research PDFs are pinned to their original public digests.
+
+## Check the workload identity
+
+An operator can set `TWIN_DEV_BUCKET` and `TWIN_RESTRICTED_BUCKET` to distinct bare bucket names in the private Codex environment. Place a plain UTF-8 marker containing `duplex-twin-synthetic-fixture-v1` in the development bucket at `checks/fixture-v1.txt`. Use a dedicated, read-only development identity. Leave the restricted bucket off its grants.
+
+From that environment run `npm run check:cloud` with the Google Cloud CLI. This optional check reads one synthetic marker and asks whether the identity may list one restricted object. It never requests restricted object content. The expected outcome is a successful marker comparison and an explicit denial of `storage.objects.list`. A missing file, network failure or wrong marker is inconclusive and fails the check. This is a small live storage operation. The standard test suite uses mocks and makes no cloud API calls.
