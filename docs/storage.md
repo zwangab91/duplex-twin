@@ -27,3 +27,13 @@ Stage named files, examine `git diff --cached --stat`, then run `npm run check:p
 An operator can set `TWIN_DEV_BUCKET` and `TWIN_RESTRICTED_BUCKET` to distinct bare bucket names in the private Codex environment. Place a plain UTF-8 marker containing `duplex-twin-synthetic-fixture-v1` in the development bucket at `checks/fixture-v1.txt`. Use a dedicated, read-only development identity. Leave the restricted bucket off its grants.
 
 From that environment run `npm run check:cloud` with the Google Cloud CLI. This optional check reads one synthetic marker and asks whether the identity may list one restricted object. It never requests restricted object content. The expected outcome is a successful marker comparison and an explicit denial of `storage.objects.list`. A missing file, network failure or wrong marker is inconclusive and fails the check. This is a small live storage operation. The standard test suite uses mocks and makes no cloud API calls.
+
+## Operator provisioning
+
+The [storage utility](../infra/storage.py) defaults to a local plan. It expects a dedicated identity project with a keyless service account named `codex-fixtures` and a Google Cloud CLI login for the storage owner. Confirm the target project and inherited permissions before applying. A separate billing-enabled project may host the buckets if your access policy allows it.
+
+~~~sh
+python3 infra/storage.py --project "$STORAGE_PROJECT" --identity-project "$IDENTITY_PROJECT" --identity-number "$IDENTITY_NUMBER"
+~~~
+
+After reviewing the plan, the operator can add `--apply` to enable Storage and Secret Manager, create six regional buckets and write a synthetic marker. Operations and storage may incur charges. It does not link billing, populate secrets or configure federation. It never rewrites a pre-existing bucket policy. A mismatch requires review. Direct bucket permissions do not cancel permissions inherited from a project or organization. Audit both. Seven-day soft delete preserves recoverability after deletion. Account for that window in any erasure promise.
